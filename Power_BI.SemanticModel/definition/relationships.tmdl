@@ -1,0 +1,5 @@
+relationship 4860cd55-5946-4ebc-a226-b2d8fb4bb356
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 2021.Column3
+	toColumn: LocalDateTable_475bbc65-d1c2-47ee-a134-19b94be02d86.Date
+

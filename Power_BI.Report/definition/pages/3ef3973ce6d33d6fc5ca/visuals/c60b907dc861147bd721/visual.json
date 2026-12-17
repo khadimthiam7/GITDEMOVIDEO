@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "c60b907dc861147bd721",
+  "position": {
+    "x": 597.07317073170725,
+    "y": 153.65853658536585,
+    "z": 0,
+    "height": 326.34146341463412,
+    "width": 515.1219512195122
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "2021"
+                    }
+                  },
+                  "Property": "Column1"
+                }
+              },
+              "queryRef": "2021.Column1",
+              "nativeQueryRef": "Column1"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "2021"
+                        }
+                      },
+                      "Property": "Column2"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(2021.Column2)",
+              "nativeQueryRef": "Somme de Column2"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c93dd7d4de3fe321e310",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "2021"
+              }
+            },
+            "Property": "Column1"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "62bbc7a19440210a51dd",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "2021"
+                  }
+                },
+                "Property": "Column2"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+table 2021
+	lineageTag: 3ff7b885-65bc-4dfc-94f8-1df529f13d3c
+
+	column Column1
+		dataType: string
+		lineageTag: 84f018ad-cabe-4aa3-be0b-a716c0486972
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column2
+		dataType: int64
+		formatString: 0
+		lineageTag: c1a1ed97-455e-451a-9036-cd6fc2e7c582
+		summarizeBy: sum
+		sourceColumn: Column2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column3
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 45d50487-fa2b-4f42-b152-d0bba117b510
+		summarizeBy: none
+		sourceColumn: Column3
+
+		variation Variation
+			isDefault
+			relationship: 4860cd55-5946-4ebc-a226-b2d8fb4bb356
+			defaultHierarchy: LocalDateTable_475bbc65-d1c2-47ee-a134-19b94be02d86.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Column4
+		dataType: string
+		lineageTag: e5ffcd6f-89fc-4e0a-aa68-21fc3763a9a2
+		summarizeBy: none
+		sourceColumn: Column4
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column5
+		dataType: string
+		lineageTag: 6dfcee67-4a5e-4146-988c-7d71240dfc39
+		summarizeBy: none
+		sourceColumn: Column5
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column6
+		dataType: string
+		lineageTag: 654d34cd-1854-4f45-aad7-66e5f79a423d
+		summarizeBy: none
+		sourceColumn: Column6
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column7
+		dataType: int64
+		formatString: 0
+		lineageTag: c6016d5b-a1ce-492b-835a-44531c20d348
+		summarizeBy: sum
+		sourceColumn: Column7
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column8
+		dataType: string
+		lineageTag: bb6f4728-97a9-4c22-a998-e29b32df112d
+		summarizeBy: none
+		sourceColumn: Column8
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column9
+		dataType: string
+		lineageTag: e21e44d2-94dc-4f76-97c5-b9c1c29d78a6
+		summarizeBy: none
+		sourceColumn: Column9
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 2021 = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\user\Desktop\2021.csv"),[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Type modifié" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", Int64.Type}, {"Column3", type date}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", Int64.Type}, {"Column8", type text}, {"Column9", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+
